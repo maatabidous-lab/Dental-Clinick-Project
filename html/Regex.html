@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كاتالوج الادخال</title>
+    <link rel="stylesheet" href="../css/Regex.css">
+</head>
+<body>
+
+    <section class="regex-guide" dir="rtl" aria-label="دليل إدخال البيانات">
+        <button id="Print" type="button">طباعة</button>
+
+        <div class="regex-guide-head">
+            <div class="regex-guide-text">
+                <h3>📋 دليل شروط الإدخال والأمثلة الصحيحة</h3>
+                <p>تأكد من كتابة البيانات بنفس الصيغة الموضحة حتى يتم قبول النموذج دون أخطاء.</p>
+            </div>
+            <a href="../html/Home.html" class="back-link">→ رجوع</a>
+        </div>
+
+        <div class="regex-grid">
+            <!-- كود الطبيب -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">كود الطبيب (ID)</span>
+                    <span class="regex-tag">DOC-XXXX</span>
+                </div>
+                <p class="regex-rule">يبدأ بـ <b>DOC-</b> متبوعاً بـ <b>4 أرقام</b> فقط.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>DOC-0001</code>
+                </div>
+            </div>
+
+            <!-- الاسم الكامل -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">الاسم الكامل (Full Name)</span>
+                    <span class="regex-tag">3 - 40 حرف</span>
+                </div>
+                <p class="regex-rule">حروف عربية أو إنجليزية ومسافات ونقاط فقط (من 3 إلى 40 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>د. أحمد سمير محمود</code>
+                </div>
+            </div>
+
+            <!-- الاسم -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">الاسم (Name)</span>
+                    <span class="regex-tag">3 - 30 حرف</span>
+                </div>
+                <p class="regex-rule">حروف عربية أو إنجليزية ومسافات فقط (من 3 إلى 30 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>أحمد سمير</code>
+                </div>
+            </div>
+
+            <!-- التخصص -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">التخصص (Specialty)</span>
+                    <span class="regex-tag">3 - 50 حرف</span>
+                </div>
+                <p class="regex-rule">حروف عربية أو إنجليزية، مسافات، ورموز <b>&amp; , -</b> (من 3 إلى 50 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>تقويم الأسنان والتركيبات</code>
+                </div>
+            </div>
+
+            <!-- الوظيفة -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">المسمى الوظيفي (Job)</span>
+                    <span class="regex-tag">3 - 50 حرف</span>
+                </div>
+                <p class="regex-rule">حروف عربية أو إنجليزية، مسافات، ورموز <b>- &amp;</b> (من 3 إلى 50 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>أخصائي زراعة الأسنان</code>
+                </div>
+            </div>
+
+            <!-- الدور -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">الدور الوظيفي (Role)</span>
+                    <span class="regex-tag">3 - 30 حرف</span>
+                </div>
+                <p class="regex-rule">حروف عربية أو إنجليزية ومسافات فقط (من 3 إلى 30 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>doctor</code>
+                </div>
+            </div>
+
+            <!-- الأيام -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">أيام العمل (Days)</span>
+                    <span class="regex-tag">مفصولة بفاصلة</span>
+                </div>
+                <p class="regex-rule">حروف ومسافات وفواصل <b>,</b> (من 3 إلى 50 حرفاً).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>sat, sun, mon, tue, wed</code>
+                </div>
+            </div>
+
+            <!-- رقم الهاتف -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">رقم الهاتف (Phone)</span>
+                    <span class="regex-tag">11 رقم</span>
+                </div>
+                <p class="regex-rule">رقم مصري مكون من <b>11 رقماً</b> يبدأ بـ <b>010</b> أو <b>011</b> أو <b>012</b> أو <b>015</b>.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>01012345678</code>
+                </div>
+            </div>
+
+            <!-- السن -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">السن (Age)</span>
+                    <span class="regex-tag">18 - 99 سنة</span>
+                </div>
+                <p class="regex-rule">رقم صحيح بين <b>18</b> و <b>99</b> سنة.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>28</code>
+                </div>
+            </div>
+
+            <!-- البريد الإلكتروني -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">البريد الإلكتروني (Email)</span>
+                    <span class="regex-tag">صيغة بريد</span>
+                </div>
+                <p class="regex-rule">بريد إلكتروني صحيح يحتوي على <b>@</b> واسم نطاق مثل <b>gmail</b> أو <b>.com</b>.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>doctor@gmail.com</code>
+                </div>
+            </div>
+
+            <!-- كلمة المرور -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">كلمة المرور (Password)</span>
+                    <span class="regex-tag">6 أحرف فأكثر</span>
+                </div>
+                <p class="regex-rule"><b>6 أحرف على الأقل</b> وتحتوي على <b>حرف واحد ورقم واحد على الأقل</b> (يمكن إضافة رموز مثل <code>@$!%*#?&amp;</code>).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>Admin123!</code>
+                </div>
+            </div>
+
+            <!-- السعر -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">السعر (Price)</span>
+                    <span class="regex-tag">2 - 5 أرقام</span>
+                </div>
+                <p class="regex-rule">أرقام فقط من <b>رقمين إلى 5 أرقام</b> (من 10 إلى 99999).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>1200</code>
+                </div>
+            </div>
+
+            <!-- سنوات الخبرة -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">الخبرة (Experience)</span>
+                    <span class="regex-tag">1 - 2 رقم</span>
+                </div>
+                <p class="regex-rule">أرقام فقط من <b>رقم واحد إلى رقمين</b> (من 0 إلى 99 سنة).</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>5</code>
+                </div>
+            </div>
+
+            <!-- وقت البداية والنهاية -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">وقت البداية والنهاية (From / To)</span>
+                    <span class="regex-tag">HH:MM</span>
+                </div>
+                <p class="regex-rule">صيغة 24 ساعة من <b>00:00</b> إلى <b>23:59</b>.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>16:00</code> — <code>22:00</code>
+                </div>
+            </div>
+
+            <!-- رقم الحجز -->
+            <div class="regex-card">
+                <div class="regex-card-top">
+                    <span class="regex-label">رقم الحجز (Booking ID)</span>
+                    <span class="regex-tag">CL-XXXX-XXX</span>
+                </div>
+                <p class="regex-rule">يبدأ بـ <b>CL-</b> متبوعاً بـ <b>4 أرقام</b> ثم شرطة <b>-</b> ثم <b>3 أرقام</b>.</p>
+                <div class="regex-example">
+                    <span>مثال صحيح:</span>
+                    <code>CL-4004-333</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('Print').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>

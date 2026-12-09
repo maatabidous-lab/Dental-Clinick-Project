@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+    --deep: #0b253a;
+    --blue: #154c79;
+    --aqua: #25b8b4;
+    --aqua-dark: #1b9693;
+    --foam: #eefaf9;
+    --surface: #ffffff;
+    --soft-bg: #f4f8fa;
+    --border: #e2edf2;
+    --muted: #647e91;
+    --shadow: 0 12px 32px rgba(11, 37, 58, 0.07);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 18px;
+    font-family: 'Cairo', sans-serif;
+    background:
+        radial-gradient(circle at top right, rgba(37, 184, 180, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(21, 76, 121, 0.12), transparent 45%),
+        var(--soft-bg);
+    color: var(--deep);
+    direction: rtl;
+    min-height: 100vh;
+}
+
+.regex-guide {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.regex-guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--deep) 0%, var(--blue) 100%);
+    color: #ffffff;
+}
+
+.regex-guide-head h3 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+.regex-guide-head p {
+    margin: 0;
+    font-size: 13.5px;
+    color: rgba(238, 250, 249, 0.85);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: var(--foam);
+    color: var(--deep);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid rgba(238, 250, 249, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+    background: var(--aqua);
+    color: #ffffff;
+    border-color: var(--aqua);
+    transform: translateX(3px);
+}
+
+/* زر الطباعة */
+#Print {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(21, 76, 121, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#Print::before {
+    content: "🖨️";
+    font-size: 16px;
+}
+
+#Print:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(21, 76, 121, 0.32);
+    filter: brightness(1.04);
+}
+
+#Print:active {
+    transform: translateY(0);
+}
+
+/* شبكة الكروت */
+.regex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.regex-card {
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--aqua);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.regex-card:hover {
+    background: var(--surface);
+    border-color: rgba(37, 184, 180, 0.55);
+    border-top-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(11, 37, 58, 0.08);
+}
+
+.regex-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.regex-label {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--deep);
+}
+
+.regex-tag {
+    background: var(--foam);
+    color: var(--blue);
+    border: 1px solid #c7ece9;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.regex-rule {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.regex-rule b {
+    color: var(--deep);
+    font-weight: 700;
+}
+
+.regex-rule code {
+    background: rgba(21, 76, 121, 0.08);
+    color: var(--blue);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    direction: ltr;
+    display: inline-block;
+}
+
+.regex-example {
+    background: var(--foam);
+    border: 1px dashed rgba(37, 184, 180, 0.65);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+}
+
+.regex-example span {
+    color: var(--aqua-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.regex-example code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--deep);
+    background: var(--surface);
+    padding: 3px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    direction: ltr;
+}
+
+/* استجابة الشاشات */
+@media (max-width: 640px) {
+    body {
+        padding: 16px 12px 84px;
+    }
+
+    .regex-guide {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .regex-guide-head {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .regex-guide-head h3 {
+        font-size: 18px;
+    }
+
+    .back-link {
+        justify-content: center;
+    }
+
+    .regex-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #Print {
+        bottom: 16px;
+        left: 16px;
+        padding: 10px 16px;
+    }
+}
+
+/* إعدادات الطباعة */
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+    }
+
+    #Print,
+    .back-link {
+        display: none !important;
+    }
+
+    .regex-guide {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .regex-guide-head {
+        background: var(--deep) !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .regex-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .regex-card {
+        break-inside: avoid;
+        box-shadow: none;
+        transform: none;
+        background: #ffffff;
+    }
+}

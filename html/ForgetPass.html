@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلينيك - استعادة كلمة المرور</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../css/Log.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="art-side">
+            <div class="art-content">
+                <div class="logo">
+                    <div class="logo-icon">◍</div><span>كلينيك.</span>
+                </div>
+                <h1>تائه في<br>البحر؟<br><span>أعد ضبط الوصول</span></h1>
+                <p>لا تقلق يا دكتور، سنساعدك على استعادة دخولك إلى النظام بسهولة وأمان.</p>
+                <div class="tide-stats">
+                    <div><b>البريد</b><small>استعادة آمنة</small></div>
+                    <div><b>محمي</b><small>تشفير كامل</small></div>
+                    <div><b>سريع</b><small>خطوات بسيطة</small></div>
+                </div>
+            </div>
+            <div class="wave"></div>
+        </div>
+
+        <div class="form-side">
+            <div class="login-card" id="forgotCard">
+
+                <!-- الخطوة 1 : إدخال البريد الإلكتروني -->
+                <div class="fields" id="step1">
+                    <div class="card-head">
+                        <span class="eyebrow">استعادة حساب بوسيدون</span>
+                        <h2>هل نسيت كلمة المرور؟</h2>
+                        <p id="cardSub">أدخل بريدك الإلكتروني لإرسال رمز التحقق</p>
+                    </div>
+                    <div class="field">
+                        <label>البريد الإلكتروني</label>
+                        <div class="input-wrap"><span>✉️</span><input type="email" id="resetEmail"
+                                placeholder="أدخل بريدك الإلكتروني"></div>
+                    </div>
+                    <button class="btn-poseidon lg full" id="sendCodeBtn">← إرسال رمز التحقق</button>
+                    <p class="switch-link">تذكرت كلمة المرور؟ <a href="Login.html">↩ العودة لتسجيل الدخول</a></p>
+                </div>
+
+                <!-- الخطوة 2 : رمز التحقق -->
+                <div class="fields d-none" id="step2">
+                    <div class="field">
+                        <label>أدخل رمز التحقق</label>
+                        <p style="font-size:12.5px; color:#6c8496; margin:0 0 14px; line-height:1.6;">
+                            تم إرسال رمز مكوّن من 6 أرقام إلى بريدك الوارد<br>
+                        </p>
+
+                        <input type="text" id="code" placeholder="XXXXXX" maxlength="6" inputmode="numeric">
+
+                        <div class="timer-box">
+                            <small>ينتهي خلال <span id="timer">180</span> ثانية</small>
+                        </div>
+
+                        <div class="fields" id="myCodeBox"
+                            style="margin-top: 12px; background: #eefaf9; border: 1px dashed #25b8b4; border-radius: 16px; padding: 14px;">
+                            <div class="field">
+                                <label style="color:#154c79;">🔧 رمز الاستعادة الخاص بك</label>
+                                <div class="input-wrap"
+                                    style="background:#ffffff; justify-content: space-between; padding: 12px 14px;">
+                                    <p style="margin:0; font-size:13.5px; font-weight:700; color:#0b253a;">
+                                        الرمز الخاص بك هو: <span id="recovery_code"
+                                            style="color:#154c79; font-size:18px; letter-spacing:3px;">------</span>
+                                    </p>
+                                    <button id="copyCodeBtn" type="button"
+                                        style="background:#0b253a; color:#ffffff; border:none; padding:6px 14px; border-radius:999px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:'Cairo',sans-serif;">نسخ</button>
+                                </div>
+                                <small style="font-size:11.5px; color:#6c8496; display:block; margin-top:6px;">انسخ هذا
+                                    الرمز وضعه في خانة التحقق بالأعلى</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-poseidon lg full" id="verifyCodeBtn">← تأكيد الرمز</button>
+                </div>
+
+                <!-- الخطوة 3 : تحديث كلمة المرور -->
+                <div class="fields d-none" id="step3">
+                    <div class="field">
+                        <label>كلمة المرور الجديدة</label>
+                        <div class="input-wrap">
+                            <span>🔒</span>
+                            <input type="password" id="newPass" placeholder="••••••••">
+                            <button type="button" class="show-btn">إظهار</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>تأكيد كلمة المرور</label>
+                        <div class="input-wrap">
+                            <span>🔒</span>
+                            <input type="password" id="confirmPass" placeholder="••••••••">
+                            <button type="button" class="show-btn">إظهار</button>
+                        </div>
+                    </div>
+                    <button class="btn-poseidon lg full" id="resetBtn">← حفظ كلمة المرور الجديدة</button>
+                </div>
+
+                <p class="foot-note">🔒 استعادة آمنة للبريد • صلاحية الرمز 3 دقائق</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/Forgetpass.js" type="module"></script>
+</body>
+
+</html>

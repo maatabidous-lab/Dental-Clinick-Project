@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/Payement.css">
+    <title>لوحة المشرف - بوسيدون</title>
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- الترويسة -->
+        <div class="top">
+            <div class="top-nav">
+                <a href="../html/Payement.html" class="back-btn">💳 العودة إلى الدفع</a>
+                <a href="../html/Admin.html" class="back-btn active">🛡️ المشرف</a>
+            </div>
+            <h1>🛡️ لوحة المشرف - بوسيدون</h1>
+            <p>الدفع النقدي في العيادة - البحث برقم الحجز</p>
+            <p class="scary-warning">⚠️ لكل مريض رمز خصم واحد فقط؛ يُحتسب أول رمز يتم تطبيقه للمريض ولا يُسمح بتكرار أكثر من رمز لنفس الحجز ⚠️</p>
+        </div>
+
+        <!-- البحث -->
+        <div class="card search-card">
+            <label>رقم الحجز (Booking ID)</label>
+            <div class="search-row">
+                <input id="searchId" placeholder="مثال: CL-12345">
+                <button type="button" id="btnSearch">🔍 بحث</button>
+            </div>
+            <small>يظهر هذا الرقم في ملف الحجز الخاص بالمريض</small>
+        </div>
+
+        <!-- بطاقة بيانات الحجز - تظهر بعد البحث -->
+        <div class="card d-none" id="resultBox">
+            <div class="result-head">
+                <div>
+                    <small>رقم الحجز</small>
+                    <h2 id="resId"></h2>
+                </div>
+                <span class="status" id="resPaid"></span>
+            </div>
+
+            <div class="info-grid">
+                <div><span>الاسم</span><b id="resName"></b></div>
+                <div><span>رقم الهاتف</span><b id="resPhone"></b></div>
+                <div><span>الطبيب</span><b id="resDoc"></b></div>
+                <div><span>التاريخ</span><b id="resDate"></b></div>
+                <div><span>الوقت</span><b id="resTime"></b></div>
+                <div><span>طريقة الدفع</span><b>💵 نقدًا في العيادة</b></div>
+                <div><span>المبلغ</span><b id="resTotal"></b></div>
+            </div>
+        </div>
+
+        <!-- بطاقة الخصم وتعديل السعر -->
+        <div class="card discount-card d-none" id="discountBox">
+            <h3>🏷️ الخصم وتعديل السعر</h3>
+            <p class="sub">يُتاح تطبيق الخصم للمشرف فقط قبل تأكيد عملية الدفع</p>
+
+            <!-- رمز الخصم -->
+            <label>رمز الخصم (Discount Code)</label>
+            <div class="search-row">
+                <input id="promoInput" placeholder="مثال: MAUVE20">
+                <button type="button" id="btnPromo">تطبيق</button>
+            </div>
+
+            <!-- معاينة السعر بعد الخصم -->
+            <div class="price-preview" style="margin-top:14px;">
+                <div><span>السعر الأصلي</span><b id="origPrice">0 ج.م</b></div>
+                <div><span>قيمة الخصم</span><b class="discount-val" id="discountVal">- 0 ج.م</b></div>
+                <div class="final"><span>المبلغ النهائي المستحق نقدًا</span><b id="finalPrice">160 ج.م</b></div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 10px;">
+                <button type="button" class="btn btn-paid" id="btnPaid">✅ تم الدفع نقدًا</button>
+                <button type="button" class="btn btn-cancel" id="btnCancel">❌ إلغاء الحجز</button>
+            </div>
+            <button type="button" id="btnRemovePromo"
+                style="display:none; width:100%; margin-top:8px; background:none; border:none; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer;">إزالة
+                الخصم ✕</button>
+        </div>
+
+        <!-- رموز الخصم الجاهزة -->
+        <div class="card">
+            <div class="list-head">
+                <h3>🎟️ رموز الخصم</h3>
+                <button type="button" id="btnAddPromo">+ رمز جديد</button>
+            </div>
+
+            <div id="promoList"></div>
+        </div>
+
+        <!-- نافذة إضافة رمز خصم -->
+        <div class="modal-overlay d-none" id="promoModal">
+            <div class="modal-box">
+                <div class="modal-head">
+                    <h3>🎟️ رمز خصم جديد</h3>
+                    <button type="button" class="modal-close" id="btnClosePromoModal">✕</button>
+                </div>
+
+                <div class="field">
+                    <label>الرمز (Discount Code)</label>
+                    <input id="newPromoCode" placeholder="مثال: MAUVE20">
+                    <small>استخدم أحرفًا إنجليزية كبيرة وأرقامًا فقط</small>
+                </div>
+
+                <div class="field">
+                    <label>نسبة الخصم %</label>
+                    <input id="newPromoPercent" type="number" placeholder="مثال: 20" min="1" max="100">
+                </div>
+
+                <div class="field">
+                    <label>سبب الخصم</label>
+                    <input id="newPromoReason" placeholder="مثال: عرض الافتتاح، مراجع سابق، الحجز الأول">
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn btn-paid" id="btnSavePromo">💾 حفظ الرمز</button>
+                    <button type="button" class="btn btn-cancel" id="btnCancelPromoModal">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول المدفوعات -->
+        <div class="card">
+            <div class="list-head">
+                <h3>💰 سجل المدفوعات</h3>
+                <button type="button" id="btnDeletePaidMonth">🗑️ حذف السجل اليومي</button>
+                <button type="button" id="TakeBeckup">نسخة احتياطية</button>
+                <small>يُتاح زر الحذف ابتداءً من الساعة التاسعة مساءً</small>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table class="paid-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الحجز</th>
+                            <th>الاسم</th>
+                            <th>المبلغ</th>
+                            <th>رمز الخصم</th>
+                            <th>وقت الدفع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paidList"></tbody>
+                </table>
+            </div>
+
+            <div class="total-box">
+                <div class="total-label">💰  إجمالي تحصيلات اليوم</div>
+                <div class="total-value"><span id="totalAmount">0</span> جنيه</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/Payement.js" type="module"></script>
+</body>
+
+</html>

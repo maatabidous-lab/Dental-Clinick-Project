@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوسيدون - لوحة تحكم الأدمن</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/Admin.css">
+</head>
+
+<body>
+    <!-- بوابة دخول الأدمن الرئيسي -->
+    <div id="loginGate">
+        <div class="gate-card">
+            <div class="logo">
+                <div class="logo-icon">◍</div> بوسيدون <small>الأدمن</small>
+                <button type="button" class="btn-home" onclick="window.location.href = 'Home.html'">الصفحة
+                    الرئيسية</button>
+            </div>
+
+            <h2>بوابة الدخول</h2>
+            <p>مطلوب صلاحية الأدمن الرئيسي للمتابعة</p>
+            <div class="field"><label>البريد الإلكتروني</label><input id="adminEmail" placeholder="admin@poseidon.tide">
+            </div>
+            <div class="field"><label>كلمة المرور</label><input id="adminPass" type="password" placeholder="••••••••">
+            </div>
+            <button type="submit" id="unlockBtn" class="btn-sea">تسجيل الدخول ←</button>
+            <a href="#forgotModal" id="forgotLink" class="forgot-link">نسيت كلمة المرور؟</a>
+            <div class="divider"><span>أو</span></div>
+            <div class="recovery-section" id="Recovery_Section">
+                <p class="recovery-title">🔑 الإعداد الأول / لا يوجد أدمن؟</p>
+                <p class="recovery-sub">استخدم مفتاح الاستعادة لإنشاء أول حساب أدمن</p>
+                <a href="#recoveryModal" id="recoveryBtn" class="btn-recovery">إدخال مفتاح الاستعادة</a>
+            </div>
+            <small>الافتراضي: admin@poseidon.tide / Admin123!</small>
+        </div>
+    </div>
+
+    <!-- نافذة الاستعادة -->
+    <div id="recoveryModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🔑 الوصول عبر الاستعادة</h3>
+                <a href="#" id="closeRecovery" class="modal-close">×</a>
+            </div>
+            <p class="muted" style="font-size:13px;margin-bottom:14px">اكتب مفتاح الاستعادة لفتح حساب الأدمن الأول</p>
+            <div class="field"><label>مفتاح الاستعادة</label><input id="recoveryKeyInput"
+                    placeholder="اكتب الكود المرفق لك في ملف الملاحظات"></div>
+            <a href="#view-dash" id="checkRecoveryBtn" class="btn-sea w-full">تفعيل بمفتاح الاستعادة</a>
+        </div>
+    </div>
+
+    <!-- نافذة نسيت كلمة المرور -->
+    <div id="forgotModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>إعادة تعيين كلمة المرور 🌊</h3>
+                <a href="#" id="closeForgot" class="modal-close">×</a>
+            </div>
+            <div id="stepCheckEmail">
+                <p class="muted" style="font-size:13px;margin-bottom:14px">اكتب بريدك الإلكتروني لتأكيده وتغيير كلمة
+                    المرور</p>
+                <div class="field"><label>بريد الاستعادة</label><input id="recoveryEmail"
+                        placeholder="admin@poseidon.tide"></div>
+                <button id="checkEmailBtn" class="btn-sea w-full">التحقق من البريد ←</button>
+            </div>
+            <div id="stepNewPass" class="d-none">
+                <p class="muted" style="font-size:13px;margin-bottom:14px">تم التحقق من البريد بنجاح ✅ <br> اكتب كلمة
+                    المرور
+                    الجديدة</p>
+                <div class="field"><label>كلمة المرور الجديدة</label><input id="newPass" type="password"
+                        placeholder="كلمة المرور الجديدة"></div>
+                <div class="field"><label>تأكيد كلمة المرور</label><input id="confirmNewPass" type="password"
+                        placeholder="أعد كتابة كلمة المرور الجديدة"></div>
+                <button id="resetBtn" class="btn-sea w-full">حفظ كلمة المرور 🔒</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة البحث ==================== -->
+    <div class="modal-overlay" id="searchModal">
+        <div class="modal-card search-modal-card">
+            <div class="modal-head">
+                <h3>🔍 بحث سريع</h3>
+                <a href="#" class="close">✕</a>
+            </div>
+
+            <div class="search-header">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="globalSearchInput" placeholder="ابحث بالاسم أو الكود..." autocomplete="off">
+            </div>
+
+            <div class="search-body" id="searchResults">
+                <div class="search-empty" id="Empty">
+                    <span>🔍</span>
+                    <p>اكتب للبحث...</p>
+                </div>
+                <div class="search-full d-none" id="Full">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة طبيب -->
+    <div class="modal-overlay" id="addDoctor">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3> اضافة طبيب اسنان</h3><a href="#" class="close">✕</a>
+            </div>
+            <div class="field"><label>الاسم الكامل</label><input id="dName" placeholder="أحمد سمير"></div>
+            <div class="field"><label>كود الطبيب</label><input id="dId" type="text" placeholder="DOC-0001"></div>
+            <!-- <div class="field"><label>الدور</label><input id="drole" type="text" placeholder="أدخل الدور الوظيفي"></div> -->
+            <div class="row-2">
+                <div class="field"><label>البريد الإلكتروني (الدخول)</label><input id="dEmail" type="email"
+                        placeholder="doctor@poseidon.tide"></div>
+                <div class="field"><label>كلمة المرور</label><input id="dPass" type="password"
+                        placeholder="أدخل كلمة المرور"></div>
+            </div>
+            <div class="row-2">
+                <div class="field"><label>سعر الكشف (ج.م)</label><input id="dPrice" type="number" placeholder="1200">
+                </div>
+                <div class="field"><label>الخبرة</label><input id="dExp" type="number" placeholder="5 سنوات"></div>
+            </div>
+            <div class="field"><label>مفتاح الدخول <span id="GenerateAccessKey">↻ توليد</span></label><input id="dKey"
+                    type="text" placeholder="TIDE-XXXX-XXXX" value=""></div>
+            <div class="field"><label>التخصص</label><input id="dSpec" placeholder="تقويم الأسنان"></div>
+            <div class="field"><label>المسمى الوظيفي</label><input id="dJob" placeholder="أخصائي زراعة الأسنان"></div>
+            <div class="row-2">
+                <div class="field"><label>من الساعة</label><input id="dFrom" type="time" value="16:00"></div>
+                <div class="field"><label>إلى الساعة</label><input id="dTo" type="time" value="22:00"></div>
+            </div>
+            <div class="field"><label>الأيام (sat,sun,mon...)</label><input id="dDays"
+                    placeholder="sat,sun,mon,tue,wed">
+            </div>
+            <div class="field photo-field">
+                <label>صورة الطبيب</label>
+                <div class="photo-wrap">
+                    <div class="photo-input-wrap"><input id="dPhoto" class="photo-input" type="file"
+                            accept="image/*"><small class="photo-hint">PNG, JPG - يُفضّل صورة مربعة</small></div>
+                </div>
+            </div>
+            <button id="saveDoctorBtn" class="btn-sea mt w-full">حفظ الطبيب ونسخ البيانات ←</button>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة أدمن -->
+    <div class="modal-overlay" id="addAdmin">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>إضافة أدمن</h3><a href="#" class="close">✕</a>
+            </div>
+            <div class="field"><label>الاسم الكامل</label><input type="text" placeholder="أدمن جديد" id="AdminName">
+            </div>
+            <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="admin2@poseidon.tide"
+                    id="AdminEmail"></div>
+            <div class="field"><label>كلمة المرور</label><input type="password" placeholder="Admin123!"
+                    id="AdminPassword">
+            </div>
+            <a href="#" class="btn-sea mt" id="AdminCRTBtn">إنشاء حساب الأدمن ←</a>
+        </div>
+    </div>
+
+    <!-- ======================== لوحة التحكم الرئيسية ============================= -->
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">◍</div> بوسيدون
+            </div>
+            <nav class="side-nav">
+                <a href="../html/Regex.html">📘 كتيب الإرشادات </a>
+                <a href="#view-dash">◍ الرئيسية</a>
+                <a href="#view-doctors">🦷 الأطباء</a>
+                <a href="#view-users">📅 الحجوزات</a>
+                <a href="#view-admins">👑 الأدمن</a>
+                <a href="#view-secure">🔒 سجلات الأمان</a>
+                <a href="../html/Payement.html">💳 المدفوعات</a>
+                <a href="../html/Home.html">الصفحة الرئيسية 🏠</a>
+            </nav>
+            <div class="secure-box"><b>🔐 وضع آمن</b>
+                <p>قاعدة بيانات محلية Dexie • مشفّر</p><span>صلاحية المستوى الخامس</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="top">
+                <div><small>لوحة تحكم بوسيدون</small>
+                    <h1>مركز <em>التحكم</em></h1>
+                </div>
+                <div class="actions">
+                    <!-- زر البحث العام -->
+                    <a href="#searchModal" class="search-trigger"><span>🔍</span><span>بحث...</span><kbd>Ctrl +
+                            K</kbd></a>
+                    <a href="#addAdmin" class="btn-ghost">+ أدمن</a>
+                    <a href="#addDoctor" class="btn-sea sm">+ طبيب</a>
+                </div>
+                <button id="LogOut">تسجيل الخروج</button>
+            </header>
+
+            <div class="views">
+                <div id="view-dash" class="view">
+                    <h1>أهلاً بك في لوحة تحكم الأدمن <span id="NameOfAdmin"></span> — مواعيد العمل من 10:00 ص إلى 10:00
+                        م</h1>
+                                            <button id="LogOut"></button>
+                    <div class="stats">
+                        <div class="stat"><small>إجمالي المستخدمين</small><b id="TotalUsers">0</b> مستخدم</div>
+                        <div class="stat"><small>الأطباء</small><b id="TotaLDoctors">0</b> طبيب</div>
+                        <div class="stat"><small>الأدمن</small><b id="TotalAdmins">0</b> أدمن</div>
+                        <div class="stat dark"><small>حالة النظام</small><b>100% آمن</b><span>تشفير بوسيدون</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>مرحباً بك في مركز تحكم بوسيدون</h3>
+                        </div>
+
+                        <p class="p-20 muted">اختر من القائمة الجانبية لعرض كل جدول بشكل مستقل.</p>
+
+                        <p class="p-20 muted backup-hint">
+                            💾 <b>زر النسخ الاحتياطي (Backup) يحفظ نسخة كاملة من شغلك.</b>
+                            يجمع الحجوزات والمرضى والأطباء في ملف واحد على جهازك،
+                            عشان لو البيانات اتمسحت بالغلط، أو المتصفح اتمسح، أو الجهاز حصل فيه مشكلة،
+                            تقدر ترجّع كل حاجة تاني بسهولة.
+                            <br>
+                            <span>اختر الصيغة المناسبة لك: <b>JSON</b> للاسترجاع الكامل، <b>Excel / CSV</b> للعرض،
+                                <b>PDF</b> للطباعة.</span>
+                        </p>
+
+                        <div class="guide-callout">
+                            <div class="guide-callout-head">
+                                <span class="guide-badge">📘 كتيب الإرشادات</span>
+                                <h4>كيفية الكتابة في الحقول لتجنب الأخطاء</h4>
+                            </div>
+                            <p class="guide-callout-desc">
+                                <b>ما هو كتيب الإرشادات؟</b> هو دليل عملي مختصر يوضح لك الصيغة الصحيحة لكل حقل (مثل
+                                الأكواد، أرقام الهاتف، البريد الإلكتروني، والمواعيد) مع أمثلة واضحة لتفادي رسائل الخطأ
+                                أثناء الإدخال أو الحفظ.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- قسم الأطباء -->
+                <div id="view-doctors" class="view">
+                    <div class="card-top">
+                        <div class="card-head">
+                            <h3>🦷 إدارة الأطباء</h3>
+                            <button type="button" id="backupBtnDoctors" class="Bac">نسخ احتياطي للأطباء</button>
+                        </div>
+                        <a href="#addDoctor" class="btn-sea xs">+ إضافة</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>الاسم</th>
+                                    <th>التخصص</th>
+                                    <th>الوظيفة</th>
+                                    <th>السعر</th>
+                                    <th>الخبرة</th>
+                                    <th>الأيام</th>
+                                    <th>المواعيد</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>مفتاح الدخول</th>
+                                    <th>الصورة</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="DoctorsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- قسم الحجوزات والمرضى -->
+                <div id="view-users" class="view">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>📅 إدارة الحجوزات</h3>
+                            <div class="search"><span>🔍</span><input placeholder="ابحث برقم الحجز مثل CL-4004-333..."
+                                    id="Book_Search"></div>
+                            <button type="button" id="backupBtnPatients" class="Bac">نسخ احتياطي للمرضى</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الحجز</th>
+                                        <th>الاسم</th>
+                                        <th>السن</th>
+                                        <th>الطبيب</th>
+                                        <th>التاريخ</th>
+                                        <th>الوقت</th>
+                                        <th>ملاحظات</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="UsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الأدمن -->
+                <div id="view-admins" class="view">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>إدارة الأدمن</h3>
+                            <button type="button" id="backupBtnAdmin" class="Bac">نسخ احتياطي للأدمن</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الكود</th>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>الدور</th>
+                                        <th>تاريخ الإنشاء</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم سجلات الأمان -->
+                <div id="view-secure" class="view">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>🔒 سجلات الأمان</h3>
+                        </div>
+                        <div class="log"><b>تشغيل النظام</b><small>تم الاتصال بقاعدة البيانات المحلية -
+                                Dexie</small><span>الآن</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="update-toast" id="updateToast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-text"><b>تم التحديث بنجاح</b></div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal-card delete-modal-card">
+            <div class="delete-card">
+                <div class="delete-top">
+                    <div class="delete-icon">🗑️</div>
+                    <div class="delete-title-wrap">
+                        <h3>حذف <span id="deleteItemName">العنصر</span>؟</h3><span class="delete-subtitle">لا يمكن
+                            التراجع عن هذا الإجراء</span>
+                    </div>
+                </div>
+                <p class="delete-warning">سيؤدي ذلك إلى حذف جميع البيانات نهائياً. للتأكيد، اكتب <b>delete</b> في الخانة
+                    أدناه.
+                </p>
+                <div class="field delete-field"><label for="deleteConfirmInput">اكتب delete للتأكيد</label><input
+                        type="text" id="deleteConfirmInput" placeholder="delete" autocomplete="off"></div>
+                <div class="modal-actions delete-actions"><button class="btn-delete-confirm" id="confirmDeleteBtn"
+                        type="button" disabled>تأكيد الحذف النهائي</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة 1 : إنهاء الجلسة والدفع ================= -->
+    <div class="finish-overlay d-none" id="Pay_Modal">
+        <div class="finish-card">
+            <div class="finish-head">
+                <div class="finish-icon">💰</div>
+                <div>
+                    <h3>إنهاء الجلسة</h3>
+                    <p>تأكد من الاسم قبل الضغط</p>
+                </div>
+                <button type="button" class="finish-close" id="Pay_Btn">✕</button>
+            </div>
+
+            <div class="patient-hero pay-hero">
+                <div class="patient-avatar">💰</div>
+                <div class="patient-info">
+                    <span class="patient-label">اسم المريض</span>
+                    <h2 id="PatientData_Pay">أحمد محمد علي</h2>
+                </div>
+            </div>
+
+            <div class="finish-section">
+                <div class="finish-title">
+                    <b>هل المريض دفع؟</b>
+                    <small>لا تنهِ الجلسة قبل التأكد من سداد المبلغ</small>
+                </div>
+
+                <div class="pay-options" id="PayOptions">
+                    <label class="pay-card paid">
+                        <input type="radio" name="paidStatus" value="paid">
+                        <span class="pay-emoji">💰</span>
+                        <span class="pay-text"><b>دفع</b><small>تم استلام المبلغ</small></span>
+                        <span class="pay-check">✓</span>
+                    </label>
+
+                    <label class="pay-card notpaid">
+                        <input type="radio" name="paidStatus" value="notpaid">
+                        <span class="pay-emoji">⚠️</span>
+                        <span class="pay-text"><b>لم يدفع</b><small>لم يتم السداد بعد</small></span>
+                        <span class="pay-check">✓</span>
+                    </label>
+                </div>
+
+                <div class="pay-warning">
+                    <p>⚠️ إذا لم يدفع المريض بعد، لا تضغط إنهاء حتى يتم السداد أولاً.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة 2 : حذف الحالة من قاعدة البيانات ================= -->
+    <div class="finish-overlay d-none" id="Delete_Modal">
+        <div class="finish-card delete-card">
+            <div class="finish-head delete-head">
+                <div class="finish-icon">🗑️</div>
+                <div>
+                    <h3>حذف الحالة</h3>
+                    <p>راجع الاسم جيداً قبل الحذف</p>
+                </div>
+                <button type="button" class="finish-close" id="Close_Delete_Btn">✕</button>
+            </div>
+
+            <div class="patient-hero delete-hero">
+                <div class="patient-avatar delete-avatar">💀</div>
+                <div class="patient-info">
+                    <span class="patient-label">هل تريد حذف هذا المريض؟</span>
+                    <h2 id="PatientData_Delete">أحمد محمد علي</h2>
+                    <span class="patient-meta" id="DeleteStatusBadge">✅ أنهى جلسته — لا توجد مشكلة</span>
+                </div>
+            </div>
+
+            <div class="finish-section danger-section">
+                <div class="finish-title">
+                    <span class="num danger">!</span>
+                    <b id="DeleteTitle">حالة مكتملة</b>
+                    <small id="DeleteDesc">أنهى المريض جلسته وسدد المبلغ، وحذفه يُعد تنظيفاً للقائمة فقط.</small>
+                </div>
+
+                <div class="delete-box">
+                    <p>إذا كنت متأكداً من حذف <b id="DeleteNameAgain">أحمد محمد علي</b>، اكتب كلمة <b>delCase أو
+                            delcase</b> بالأسفل:</p>
+                    <input type="text" class="delete-input" id="deletePatient" placeholder="اكتب هنا delCase">
+                    <span class="delete-hint">يجب كتابتها كما هي بحروف صغيرة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة 3 : حضور أو غياب ================= -->
+    <div class="finish-overlay d-none" id="Absence_Modal">
+        <div class="finish-card absence-card">
+            <div class="finish-head absence-head">
+                <div class="finish-icon">📋</div>
+                <div>
+                    <h3>حضور أم غياب؟</h3>
+                    <p>سجّل حالة حضور المريض قبل البدء</p>
+                </div>
+            </div>
+
+            <div class="patient-hero absence-hero">
+                <div class="patient-avatar absence-avatar">🧑</div>
+                <div class="patient-info">
+                    <span class="patient-label">اسم المريض</span>
+                    <h2 id="PatientData_Absence">أحمد محمد علي</h2>
+                </div>
+            </div>
+
+            <div class="finish-section">
+                <div class="finish-title">
+                    <b>هل حضر المريض أم ما زال غائباً؟</b>
+                    <small>سجّل الحضور لبدء الجلسة، أو الغياب لإتاحة الموعد لغيره</small>
+                </div>
+
+                <div class="pay-options absence-options" id="AbsenceOptions">
+                    <label class="pay-card present-card">
+                        <input type="radio" name="absenceStatus" value="present">
+                        <span class="pay-emoji">✅</span>
+                        <span class="pay-text"><b>حضر</b><small>وصل ومتواجد الآن</small></span>
+                        <span class="pay-check">✓</span>
+                    </label>
+
+                    <label class="pay-card absent-card">
+                        <input type="radio" name="absenceStatus" value="absent">
+                        <span class="pay-emoji">❌</span>
+                        <span class="pay-text"><b>غايب</b><small>لم يحضر بعد</small></span>
+                        <span class="pay-check">✓</span>
+                    </label>
+                </div>
+
+                <div class="pay-warning absence-warning">
+                    <p>⚠️ تسجيل الغياب يلغي الجلسة الحالية من القائمة، تأكد من عدم حضور المريض.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة 4 : تحديد موعد جديد للغائب ================= -->
+    <div class="finish-overlay d-none" id="Reschedule_Modal">
+        <div class="finish-card">
+            <div class="finish-head absence-head">
+                <div class="finish-icon">📅</div>
+                <div>
+                    <h3>تحديد موعد جديد</h3>
+                    <p>اختر موعداً بديلاً للمريض الغائب</p>
+                </div>
+            </div>
+
+            <div class="patient-hero absence-hero">
+                <div class="patient-avatar absence-avatar">🧑</div>
+                <div class="patient-info">
+                    <span class="patient-label">اسم المريض</span>
+                    <h2 id="PatientData_Reschedule">أحمد محمد علي</h2>
+                </div>
+            </div>
+
+            <div class="finish-section">
+                <div class="finish-title">
+                    <b>اختر الموعد الجديد</b>
+                    <small>حدّد اليوم والوقت المناسب، واترك رقم الحجز فارغاً إذا لم يكن متوفراً</small>
+                </div>
+
+                <div class="field">
+                    <label>رقم الحجز (اختياري)</label>
+                    <input type="text" id="absenceBookingId" placeholder="#CL-2025-001">
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label>التاريخ</label>
+                        <input type="date" id="absenceNewDate">
+                    </div>
+                    <div class="field">
+                        <label>الوقت</label>
+                        <select id="absenceNewTime">
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="12:30 PM">12:30 PM</option>
+                            <option value="01:00 PM">01:00 PM</option>
+                            <option value="01:30 PM">01:30 PM</option>
+                            <option value="" disabled>--- استراحة 02:00 PM - 03:00 PM ---</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="04:30 PM">04:30 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                            <option value="05:30 PM">05:30 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                            <option value="06:30 PM">06:30 PM</option>
+                            <option value="" disabled>--- استراحة 07:00 PM - 08:00 PM ---</option>
+                            <option value="08:30 PM">08:30 PM</option>
+                            <option value="09:00 PM">09:00 PM</option>
+                            <option value="09:30 PM">09:30 PM</option>
+                            <option value="10:00 PM">10:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pay-warning absence-warning">
+                    <p>⚠️ سيتم إلغاء الموعد القديم وتسجيل الموعد الجديد مكانه.</p>
+                </div>
+            </div>
+
+            <div class="finish-actions">
+                <button type="button" class="btn-confirm-absence" id="Confirm_Reschedule_Btn">تأكيد الموعد
+                    الجديد</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/Admin.js" type="module"></script>
+</body>
+
+</html>

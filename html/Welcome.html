@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/Welcome.css">
+    <title>تم تأكيد الحجز - بوسيدون</title>
+</head>
+<body>
+    <div class="card" id="Card_Welcome">
+        <div class="top">
+            <div class="check">✓</div>
+            <h1>شكرًا لحجزك معنا ❤️</h1>
+            <p class="subtitle">تم تسجيل حجزك بنجاح، وهذا ملخص الموعد الخاص بك</p>
+
+            <div class="booking-info">
+                <div><span>رقم الحجز:</span> <b id="showId">#CL-12345</b></div>
+                <div><span>الطبيب:</span> <b id="showDoc">د. أحمد</b></div>
+                <div><span>التاريخ:</span> <b id="showDate">2026-11-18</b></div>
+                <div><span>الوقت:</span> <b id="showTime">10:00 صباحًا</b></div>
+                <div><span>حالة الحجز:</span> <b class="status-ok">● مؤكد - الدفع في العيادة</b></div>
+            </div>
+
+            <div class="notice-box notice-warn">
+                <b>⚠️ تنبيهات مهمة:</b>
+                1. يتم الدفع في العيادة فقط، ولا يتوفر دفع إلكتروني.<br>
+                2. حرصنا على عدم تفعيل الدفع الإلكتروني حفاظًا على خصوصيتك ومنعًا لتخزين بياناتك البنكية.<br>
+                3. تظهر هذه الصفحة مرة واحدة فقط عقب إتمام الحجز ولا يمكن العودة إليها لاحقًا.
+            </div>
+
+            <div class="steps-box">
+                <b>🩺 إرشادات يوم الموعد:</b>
+                <div class="step"><span>1</span> الحضور قبل الموعد بـ 15 دقيقة</div>
+                <div class="step"><span>2</span> إحضار بطاقة الهوية وملف الحجز (PDF)</div>
+                <div class="step"><span>3</span> إتمام الدفع في مكتب الاستقبال</div>
+            </div>
+
+            <div class="notice-box notice-danger">
+                <b>📄 يُرجى تحميل ملف الحجز (PDF) الآن:</b>
+                للاحتفاظ بإثبات رسمي لموعدك وتقديمه في العيادة عند الحاجة أو في حال حدوث أي خلل تقني مؤقت.
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="btn-row">
+                <button class="btn btn-pdf" id="ButtonPDF">📄 تحميل PDF</button>
+                <button class="btn btn-again" id="ButtonBook">📅 حجز موعد آخر</button>
+            </div>
+            <button class="btn btn-cancel btn-cancel-full" id="ButtonDelete">❌ إلغاء الحجز</button>
+
+            <div class="clinic-footer">
+                <p>📍 عنوان العيادة: <b>اكتب العنوان هنا</b> &nbsp; | &nbsp; 📞 للاستفسار: <b>01XXXXXXXXX</b></p>
+                <small>في حال إلغاء الحجز لا يمكن استعادته مرة أخرى - بوسيدون © 2026</small>
+            </div>
+        </div>
+    </div>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../js/Welcome.js" type="module"></script>
+</body>
+</html>

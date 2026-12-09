@@ -1,0 +1,340 @@
+/* Welcome.css - Calm Arabic RTL Theme */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --deep: #0b253a;
+    --blue: #154c79;
+    --aqua: #25b8b4;
+    --foam: #eefaf9;
+    --bg: #fafcfd;
+    --surface: #ffffff;
+    --soft-bg: #f4f8fa;
+    --border: #e6eff3;
+    --muted: #6c8496;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(850px at 90% 10%, var(--foam) 0%, transparent 55%), var(--bg);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    color: var(--deep);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.card {
+    background: var(--surface);
+    width: 100%;
+    max-width: 580px;
+    height: calc(100vh - 32px);
+    max-height: 740px;
+    border-radius: 24px;
+    padding: 20px 26px 16px;
+    box-shadow: 0 18px 45px rgba(11, 37, 58, 0.08);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #bce8e6 var(--soft-bg);
+}
+
+/* شكل شريط التمرير داخل البطاقة */
+.card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.card::-webkit-scrollbar-track {
+    background: var(--soft-bg);
+    border-radius: 10px;
+}
+
+.card::-webkit-scrollbar-thumb {
+    background: #bce8e6;
+    border-radius: 10px;
+}
+
+.card::-webkit-scrollbar-thumb:hover {
+    background: var(--aqua);
+}
+
+.card::before {
+    content: '';
+    position: sticky;
+    top: -20px;
+    display: block;
+    height: 4px;
+    min-height: 4px;
+    margin: -20px -26px 14px;
+    background: linear-gradient(90deg, var(--aqua), var(--blue));
+    opacity: 0.85;
+}
+
+.top {
+    display: flex;
+    flex-direction: column;
+}
+
+.check {
+    width: 58px;
+    height: 58px;
+    background: var(--foam);
+    color: #128052;
+    border: 1px solid #bcead3;
+    font-size: 28px;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px auto 10px;
+    box-shadow: 0 8px 18px rgba(11, 37, 58, 0.05);
+}
+
+.card h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--deep);
+    text-align: center;
+    line-height: 1.35;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    margin-top: 3px;
+}
+
+/* بيانات الحجز */
+.booking-info {
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 16px;
+    margin: 14px 0 12px;
+}
+
+.booking-info div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #dce8ee;
+    font-size: 13.5px;
+}
+
+.booking-info div:last-child {
+    border: none;
+}
+
+.booking-info span {
+    color: var(--muted);
+}
+
+.booking-info b {
+    color: var(--deep);
+    font-weight: 700;
+}
+
+.status-ok {
+    color: #128052 !important;
+}
+
+/* التنبيهات */
+.notice-box {
+    border-radius: 14px;
+    padding: 11px 14px;
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+}
+
+.notice-box b {
+    display: block;
+    font-size: 13.5px;
+    margin-bottom: 3px;
+}
+
+.notice-warn {
+    background: #fffaf2;
+    border-color: #f6dfbd;
+    border-right: 4px solid #d97706;
+    color: #78350f;
+}
+
+.notice-danger {
+    background: #fef6f6;
+    border-color: #f5d2d2;
+    border-right: 4px solid #dc2626;
+    color: #7f1d1d;
+}
+
+/* خطوات يوم الحجز */
+.steps-box {
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.steps-box > b {
+    font-size: 13px;
+    color: var(--deep);
+    white-space: nowrap;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.step span {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    background: var(--foam);
+    color: var(--blue);
+    border: 1px solid #cceeed;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+/* الأزرار */
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: 'Cairo', sans-serif;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-pdf {
+    background: var(--deep);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(11, 37, 58, 0.1);
+}
+
+.btn-pdf:hover {
+    background: var(--blue);
+}
+
+.btn-again {
+    background: var(--foam);
+    color: var(--blue);
+    border: 1px solid #cceeed;
+}
+
+.btn-again:hover {
+    background: #dff7f5;
+}
+
+.btn-cancel-full {
+    width: 100%;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: #c62828;
+    border: 1px dashed #f3c6c6;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    margin-bottom: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cancel-full:hover {
+    background: #fef6f6;
+}
+
+/* التذييل */
+.clinic-footer {
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-bottom: 4px;
+}
+
+.clinic-footer b {
+    color: var(--deep);
+}
+
+.clinic-footer small {
+    display: block;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+@media (max-width: 560px) {
+    .card {
+        padding: 18px 16px 14px;
+        border-radius: 20px;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+
+    .steps-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

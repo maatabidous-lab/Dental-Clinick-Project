@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلينيك - بوسيدون كير</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../css/Home.css">
+</head>
+
+<body>
+
+    <header class="poseidon-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">◍</div><span>كلينيك.</span>
+            </div>
+            <nav>
+                <a class="active">الرئيسية</a>
+                <a href="../html/Regex.html">دليل الارشادات</a>
+                <a href="../html/Admin.html"> المشرف </a>
+                <a href="../html/Login.html" class="btn-poseidon"
+                    style="padding:7px 18px; border-radius:10px; font-size:13px; color:white; text-decoration:none;">دخول
+                    الأطباء</a>
+            </nav>
+            <a href="#Doctors" class="btn-poseidon">احجز زيارة</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <span class="eyebrow">عيادة بوسيدون • تأسست عام 2024</span>
+                <h1>رعاية عميقة<br><span>كعمق المحيط</span></h1>
+                <p>رعاية طبية متميزة مستوحاة من هدوء البحر وقوته. لأسنان ناصعة البياض؛ بدون طوابير أو توتر، فقط شفاء
+                    نقي مع التخزين المحلي عبر Dexie.</p>
+                <div class="hero-actions">
+                    <a href="#Doctors" class="btn-poseidon lg">احجز موعدك ←</a>
+                    <a class="btn-ghost">شاهد القصة</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="image-wrap">
+                    <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=800" alt="رعاية طبية">
+                    <div class="float-card">
+                        <div class="dot">✓</div>
+                        <div><b>تم تأكيد الحجز</b><small>د. سميث - اليوم 4:30 مساءً</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctors" id="Doctors">
+        <div class="container">
+            <div class="section-head">
+                <h2>أخصائيو الأسنان لدينا</h2>
+                <p>أسعار واضحة وشفافة مع خصومات مريحة</p>
+            </div>
+            <div class="grid" id="doctors-grid">
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>هل أنت مستعد للغوص في عالم الصحة؟</h2>
+            <p>بياناتك محفوظة بأمان محليًا باستخدام Dexie و CryptoJS</p>
+            <a href="../html/Booking.html" class="btn-poseidon lg white">احجز الآن</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 كلينيك بوسيدون. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/home.js" type="module"></script>
+</body>
+
+</html>

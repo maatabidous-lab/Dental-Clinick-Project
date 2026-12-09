@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلينيك - احجز الآن</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../css/Book.css">
+</head>
+
+<body>
+
+    <header class="poseidon-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">◍</div><span>كلينيك.</span>
+            </div>
+            <a href="../html/Home.html" class="btn-ghost sm">رجوع</a>
+        </div>
+    </header>
+
+    <main class="booking-page">
+        <div class="book_page" id="book_page">
+            <div class="booking-head">
+                <span class="eyebrow">حجز بوسيدون • مؤمّن عبر DEXIE</span>
+                <h1>أهلًا بك على متن الرحلة! ⚓</h1>
+                <p>سعداء جدًا باختيارك لنا، ابتسامتك في أيدٍ أمينة.</p>
+                <p class="welcome-sub">خذ نفسًا عميقًا، حجز موعدك يستغرق <b>30 ثانية</b> فقط.</p>
+            </div>
+
+            <div class="booking-grid">
+
+                <!-- النموذج -->
+                <div class="glass-panel form-panel">
+                    <div class="form-welcome">
+                        <h3>لنُعد لابتسامتك إشراقتها 😊</h3>
+                        <p>املأ هذه البيانات البسيطة وسنتولى الباقي، بدون توتر أو انتظار.</p>
+                        <p>ملاحظة قبل الحجز يجب مراعاة ايام عمل الطبيب و الوقت</p>
+                    </div>
+
+                    <div class="fields">
+                        <div class="field">
+                            <label>الاسم الكامل</label>
+                            <input type="text" id="patientName" placeholder="مثال: أحمد بوسيدون">
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label>رقم الهاتف</label>
+                                <input type="text" id="phone" placeholder="01xxxxxxxxx">
+                            </div>
+                            <div class="field">
+                                <label>العمر</label>
+                                <input type="number" id="age" placeholder="24">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>رقم الحجز (اختياري)</label>
+                            <input type="text" id="cBookingId" placeholder="#CL-2025-001">
+                        </div>
+
+                        <div class="field">
+                            <label>اختر الطبيب</label>
+                            <select id="doctorSelect">
+                                <!-- هيتملي اوتوماتيك من الداتا بيز -->
+                            </select>
+                            <small class="hint">غير متأكد؟ اختر أي طبيب وسنوجهك للأنسب لحالتك 💙</small>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label>التاريخ</label>
+                                <input type="date" id="date">
+                            </div>
+                            <div class="field">
+                                <label>الوقت</label>
+                                <select id="time">
+                                    <option value="10:00 AM">10:00 صباحًا</option>
+                                    <option value="10:30 AM">10:30 صباحًا</option>
+                                    <option value="11:00 AM">11:00 صباحًا</option>
+                                    <option value="11:30 AM">11:30 صباحًا</option>
+                                    <option value="12:00 PM">12:00 ظهرًا</option>
+                                    <option value="12:30 PM">12:30 ظهرًا</option>
+                                    <option value="01:00 PM">01:00 ظهرًا</option>
+                                    <option value="01:30 PM">01:30 ظهرًا</option>
+                                    <option value="" disabled>--- استراحة 02:00 ظهرًا - 03:00 عصرًا ---</option>
+                                    <option value="03:00 PM">03:00 عصرًا</option>
+                                    <option value="03:30 PM">03:30 عصرًا</option>
+                                    <option value="04:00 PM">04:00 عصرًا</option>
+                                    <option value="04:30 PM">04:30 عصرًا</option>
+                                    <option value="05:00 PM">05:00 عصرًا</option>
+                                    <option value="05:30 PM">05:30 عصرًا</option>
+                                    <option value="06:00 PM">06:00 مساءً</option>
+                                    <option value="06:30 PM">06:30 مساءً</option>
+                                    <option value="" disabled>--- استراحة 07:00 مساءً - 08:00 مساءً ---</option>
+                                    <option value="08:30 PM">08:30 مساءً</option>
+                                    <option value="09:00 PM">09:00 مساءً</option>
+                                    <option value="09:30 PM">09:30 مساءً</option>
+                                    <option value="10:00 PM">10:00 مساءً</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>ملاحظات</label>
+                            <textarea id="notes"
+                                placeholder="احكِ لنا كيف تشعر... نحن هنا للاستماع إليك ❤️"></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn-poseidon lg full" id="bookBtn">← تأكيد الحجز</button>
+                    <p class="secure-note">🔒 مشفّر محليًا باستخدام CryptoJS + Dexie</p>
+                    <p class="reassure">لا تقلق، يمكنك التعديل أو الإلغاء في أي وقت. نحن هنا من أجلك!</p>
+                </div>
+
+                <!-- الملخص والمميزات -->
+                <div class="summary-side">
+
+                    <div class="glass-panel trust-card">
+                        <h4>لماذا رعاية بوسيدون؟</h4>
+                        <ul>
+                            <li>✓ لا تغادر بياناتك جهازك</li>
+                            <li>✓ تأكيد فوري للموعد</li>
+                            <li>✓ دعم متواصل على مدار الساعة</li>
+                        </ul>
+                        <p class="love-note">💙 أكثر من 2,000 ابتسامة سعيدة والعدد مستمر!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/book.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلينيك - بوابة الأطباء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../css/Log.css">
+</head>
+
+<body>
+
+    <!-- ده الـ Checkbox اللي بيتحكم في المودال، مخفي -->
+    <input type="checkbox" id="accessKeyToggle" class="modal-toggle">
+
+    <div class="login-page">
+        <!-- الجانب التعريفي -->
+        <div class="art-side">
+            <div class="art-content">
+                <div class="logo">
+                    <div class="logo-icon">◍</div><span>كلينيك.</span>
+                </div>
+                <h1>رعاية عميقة<br>تبدأ بـ<br><span>دخول آمن</span></h1>
+                <p>بوابة بوسيدون المشفّرة للأطباء؛ بياناتك تبقى محلية بالكامل ولا تغادر جهازك.</p>
+                <div class="tide-stats">
+                    <div><b>256-bit</b><small>تشفير قوي</small></div>
+                    <div><b>Dexie</b><small>قاعدة محلية</small></div>
+                    <div><b>صفر</b><small>تسريب سحابي</small></div>
+                </div>
+                <button type="button" class="btn-home" onclick="window.location.href = 'Home.html'">العودة للصفحة
+                    الرئيسية</button>
+            </div>
+            <div class="wave"></div>
+        </div>
+
+        <!-- جانب تسجيل الدخول -->
+        <div class="form-side">
+            <div class="login-card" id="loginCard">
+                <div class="card-head">
+                    <span class="eyebrow">بوابة أطباء بوسيدون</span>
+                    <h2>مرحبًا بعودتك، دكتور</h2>
+                    <p>أدخل بيانات حسابك للمتابعة</p>
+                </div>
+                <div class="fields">
+                    <div class="field">
+                        <label>البريد الإلكتروني</label>
+                        <div class="input-wrap"><span>✉️</span><input type="email" placeholder="doctor@clinick.poseidon"
+                                id="EmailLog"></div>
+                    </div>
+                    <div class="field">
+                        <label>كلمة المرور</label>
+                        <div class="input-wrap"><span>🔒</span><input type="password" placeholder="••••••••"
+                                id="PassLog">
+                            <button class="show-pass" id="showpass" type="button">إظهار</button>
+                        </div>
+                    </div>
+                    <div class="row-between">
+                        <label class="check"><input type="checkbox"> تذكرني</label>
+                        <a href="../html/ForgetPass.html" class="forgot">نسيت كلمة المرور؟</a>
+                    </div>
+                    <button class="btn-poseidon lg full" id="ButtonLog">← دخول النظام</button>
+                    <p class="switch-link">ليس لديك حساب؟ <a id="Acc">تواصل مع المشرف العام</a></p>
+                    <div class="divider"><span>أو المتابعة عبر</span></div>
+
+                    <!-- الزرار بقى label مش button -->
+                    <div class="alt-actions">
+                        <label for="accessKeyToggle" class="btn-ghost full">🔑 مفتاح الوصول (Access Key)</label>
+                    </div>
+
+                </div>
+                <p class="foot-note">🔒 مؤمّن بواسطة CryptoJS • بدون سحابة • محلي 100%</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مفتاح الوصول -->
+    <div class="modal-overlay" id="accessKeyModal">
+        <label for="accessKeyToggle" class="modal-backdrop"></label>
+        <div class="modal-box">
+            <label for="accessKeyToggle" class="modal-close">&times;</label>
+
+            <div class="modal-icon">🔑</div>
+            <h3>أدخل مفتاح الوصول</h3>
+            <p>يجب معرفة مفتاح الوصول المخصص للأطباء فقط</p>
+            <p class="modal-sub">أدخل مفتاح الوصول الخاص بك للمتابعة</p>
+
+            <form>
+                <label>مفتاح الوصول</label>
+                <input type="text" id="AccessKey" placeholder="أدخل المفتاح هنا..." autocomplete="off" required>
+                <button type="submit" id="ButtonAccess" class="btn-poseidon lg full">تحقق واستمر</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/log.js" type="module"></script>
+</body>
+
+</html>

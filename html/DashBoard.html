@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلينيك - لوحة تحكم الطبيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../css/Dash.css">
+</head>
+
+<body>
+
+    <!-- ===== الترويسة ===== -->
+    <header class="poseidon-header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">◍</div>
+                <span>كلينيك.</span>
+                <small>الطبيب</small>
+            </div>
+            <div class="doctor-mini">
+                <a href="login.html" class="logout">تسجيل الخروج</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <main class="dashboard-page">
+
+        <!-- العنوان والتاريخ -->
+        <div class="dash-head">
+            <div>
+                <h1>أهلًا بك يا دكتور 🌊</h1>
+                <p>إليك ملخص مواعيد وحركة العيادة اليوم</p>
+            </div>
+            <div class="date-pill" id="Today"></div>
+        </div>
+
+        <!-- شبكة المحتوى: الجدول + العمود الجانبي -->
+        <div class="dash-grid">
+
+            <!-- جدول الحجوزات القادمة -->
+            <div class="glass-panel table-panel">
+                <div class="panel-head">
+                    <h3>الحجوزات القادمة</h3>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table class="poseidon-table">
+                        <thead>
+                            <tr>
+                                <th>المريض</th>
+                                <th>الوقت</th>
+                                <th>ملاحظة</th>
+                                <th>الغياب</th>
+                                <th>الحالة</th>
+                                <th>عرض</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- العمود الجانبي: المريض التالي + المؤقت -->
+            <div class="side-col">
+
+                <!-- المريض التالي -->
+                <div class="glass-panel next-patient" id="panelCard">
+                    <h4>المريض التالي</h4>
+                    <div class="next-box">
+                        <img src="https://i.pravatar.cc/80?img=5" alt="المريض" id="PatientImg">
+                        <h3 id="Name">لا يوجد مريض</h3>
+                        <small id="TheDiesese">لا توجد حجوزات حاليًا</small>
+
+                        <div class="patient-phone">
+                            <span>📞</span>
+                            <b id="Phone">---</b>
+                        </div>
+
+                        <div class="time-big" id="Time">--:--</div>
+                        <button class="btn-poseidon full" id="SeccionStart">بدء الجلسة</button>
+                    </div>
+                </div>
+
+                <!-- مؤقت الجلسة - يظهر عند بدء الجلسة -->
+                <div class="glass-panel timer-panel d-none" id="TimerCard">
+                    <div class="timer-head">
+                        <h4>مؤقت الجلسة</h4>
+                        <span class="timer-live">● مباشر</span>
+                    </div>
+
+                    <div class="timer-box">
+                        <div class="timer-big" id="Timer">30:00</div>
+                        <small id="TimerStatus">الجلسة جارية الآن</small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Libraries/dexie.js"></script>
+    <script src="../Libraries/Crypto.js"></script>
+    <script src="../Libraries/SweetAlert.js"></script>
+    <script src="../js/dash.js" type="module"></script>
+</body>
+</html>
